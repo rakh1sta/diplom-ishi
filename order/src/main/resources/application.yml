@@ -1,0 +1,63 @@
+server:
+  port: 8006
+  forward-headers-strategy: framework
+  servlet:
+    contextPath: /
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: order-service
+
+  webflux:
+    base-path: /
+  data:
+    r2dbc:
+      repositories:
+        enabled: true
+
+  r2dbc:
+    #    url: r2dbc:postgresql://${POSTGRES_SERVER:localhost:5433}/menu
+    url: r2dbc:postgresql://${POSTGRES_SERVER:95.182.118.228:5433}/menu
+    username: ${POSTGRES_USERNAME:postgres}
+    password: ${POSTGRES_PASSWORD:secret}
+    properties:
+      schema: order
+
+  liquibase:
+    #    url: jdbc:postgresql://${POSTGRES_SERVER:localhost:5433}/menu
+    url: jdbc:postgresql://${POSTGRES_SERVER:95.182.118.228:5433}/menu
+    user: ${POSTGRES_USERNAME:postgres}
+    password: ${POSTGRES_PASSWORD:secret}
+    change-log: classpath:db.migration/db.changelog-master.yaml
+    enabled: true
+    liquibase-schema: order
+
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: ${RABBIT_PORT:5672}
+    username: ${RABBIT_USERNAME:M1msoftR@bb!t}
+    password: ${RABBIT_PASSWORD:M1msoftR@bb!t}
+    exchange: exchange.direct.mimeld
+
+springdoc:
+  api-docs:
+    path: /api/order/v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+info:
+  app:
+    name: ${spring.application.name}
+    version: "@application.version@"
+    description: "@application.description@"
+
+application:
+  user-service:
+    base-url: ${USER_SERVICE:http://localhost:8001}
+  restaurant-service:
+    base-url: ${RESTAURANT_SERVICE:http://localhost:8003}
+  product-service:
+    base-url: ${PRODUCT_SERVICE:http://localhost:8004}

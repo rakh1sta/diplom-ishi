@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="create-tables" author="rakh1sta">
+        <sql>
+            ALTER TABLE "order".order
+                ADD COLUMN telegram_message_uz TEXT;
+            ALTER TABLE "order".order
+                ADD COLUMN telegram_message_en TEXT;
+            ALTER TABLE "order".order
+                ADD COLUMN telegram_message_ru TEXT;
+        </sql>
+    </changeSet>
+</databaseChangeLog>

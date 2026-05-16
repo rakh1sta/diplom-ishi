@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="create-tables" author="rakh1sta">
+        <sql>
+            CREATE
+            EXTENSION IF NOT EXISTS "uuid-ossp";
+
+            CREATE SCHEMA IF NOT EXISTS "order";
+
+            CREATE TABLE IF NOT EXISTS "order".order
+            (
+                id
+                UUID
+                PRIMARY
+                KEY
+                DEFAULT
+                uuid_generate_v4
+            (
+            ) NOT NULL,
+                merchant_id UUID,
+                branch_id UUID,
+                user_id UUID,
+                user_phone TEXT,
+                order_preparation_type TEXT,
+                order_status TEXT,
+                reason TEXT,
+                payment_type TEXT,
+                total_price DOUBLE precision,
+                deleted BOOLEAN DEFAULT FALSE,
+                created_date TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+                last_modified_date TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+                                                 );
+        </sql>
+    </changeSet>
+</databaseChangeLog>

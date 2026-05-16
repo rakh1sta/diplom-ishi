@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="create-tables" author="rakh1sta">
+        <sql>
+
+            CREATE TABLE IF NOT EXISTS "order".product
+            (
+                id
+                UUID
+                PRIMARY
+                KEY
+                DEFAULT
+                uuid_generate_v4
+            (
+            ) NOT NULL,
+                order_id UUID,
+                product_id UUID,
+                name_uz TEXT,
+                name_ru TEXT,
+                name_en TEXT,
+                description_uz TEXT,
+                description_en TEXT,
+                description_ru TEXT,
+                price DOUBLE precision,
+                calories integer,
+                proteins integer,
+                fats integer,
+                cars integer,
+                images JSON,
+                count bigint,
+                deleted BOOLEAN DEFAULT FALSE,
+                created_date TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+                last_modified_date TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+                                                 );
+        </sql>
+    </changeSet>
+</databaseChangeLog>
